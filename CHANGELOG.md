@@ -1,5 +1,21 @@
 # 变更记录
 
+## 1.5 — 2026-12-03
+
+### 新增
+
+- **Telink RISC-V（TL721X / TL7218）**：新增 `telink-riscv-gcc` 预设与 Telink 适配器；支持 `.cproject` 多具名配置选择、`--demo-project` 指定配置；`Algorithm` 拆为独立头文件模块，Bootloader 支持顶层模块与 AUTOSAR 再分层。
+- **IM908 / PDLC（Keil MDK AC6）**：识别 `.scf` scatter 文件；armlink 入口按 Demo `.lnp` 决定，未指定时保持默认入口；IM90 按文件职责分类；修正 Cortex-M0+ 识别与逗号分隔的 `<Define>` 解析。
+- **Blanc AUTOSAR（IAR / YTM32B1ME0 / Cortex-M33）**：扁平 AUTOSAR 目录按目录即模块；`project.yaml` 新增 `include_order` 保持 `.ewp` 的 `-I` 顺序；按 CMSIS 设备头推断内核；IAR `.S` 使用 iasmarm 汇编并修正链接 `--cpu`。
+
+### 修复
+
+- **Polyspace include 顺序（v1.5.2）**：`include_order` 同时应用于分析 scope、编译参数文件与 `.psprj`，避免同名头文件选中错误版本；预检失败时仍阻止全量分析，防止静默漏文件。
+
+### 分发
+
+- `SIP.exe` 111,978,258 B（约 106.8 MB），SHA-256 `7e8c10025767e8d94f6886aa1b8dab1205784f95456ef6cc3ec720cb3fb5b776`。
+
 ## 1.4 — 2026-11-03
 
 ### 新增

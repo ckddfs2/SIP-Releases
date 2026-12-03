@@ -1,5 +1,22 @@
 # 变更记录
 
+## 1.6 — 2026-12-03
+
+### 新增
+
+- **MLX81113（Melexis 81113xBB / mlx16-gcc）**：Melexis 芯片从 `Makefile.configure.mk` 的 `PRODUCT` + `CHIP_REVISION` 推导；make 表达式按 `ifeq/ifneq` 只解析生效分支，宏与 include 顺序对齐厂商 include 链，对象顺序按厂商 `SRCS_APP`；补复制 `derivedlibs.mk` 恢复 `-DFW_SYS_SERVICES`；主链接脚本优先 Demo 自带 `code/src/<chip>.ld`；工具链优先 Melexis IDE 自带编译器，复现厂商系统头顺序。
+- **新工程接入 Skill**：新增 `.claude/skills/sip-new-project`，把“分析 → 核对抽取 → 补规则 → 隔离生成 → 原厂对比”的流程和只读 probe 固化下来。
+
+### 验证
+
+- MLX81113：45/45 编译，0 error；`Application.hex` 与厂商镜像逐字节一致；`.flash_data` 185 条输入段一致；全局符号 diff=0。
+- 回归 BSG（81118xAA）：64/64 编译，hex 与改动前一致。
+- Web UI / CLI / 详设 / RP / 代码审查抽测通过；Polyspace 全工程 41/41 文件，18 defects / 807 MISRA。
+
+### 分发
+
+- `SIP.exe` 112,006,887 B（约 106.8 MB），SHA-256 `f63a8c85bb180fbc910faaca8b1e79cf382bc69c4e7b76f54e7d37625e466ffc`。
+
 ## 1.5 — 2026-12-03
 
 ### 新增

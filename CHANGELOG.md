@@ -1,5 +1,22 @@
 # 变更记录
 
+## 1.7 — 2026-12-04
+
+### 修复 / 改进
+
+- **换机器自动发现并确认 Polyspace / TESSY**：`SIP.exe` 在别的电脑上运行时，自动扫描 C–F 盘的 MATLAB / Polyspace / Razorcat 安装，列出候选路径与版本（如 `R2018b` / `R2023b` / `TESSY 5.1`），由工程师确认后写入 `02_Build/tool_paths.json`；首次运行、工程来自另一台机器（`_host` 不一致）、记录失效或 `--setup` 时触发确认，同一台机器不重复询问；CI / 管道输入保持静默。
+- **生成工程跟随确认结果**：`SipPathConfig` 优先读取 `tool_paths.json` 与 `_env.bat` 导出的 `POLYSPACE_EXE` / `TESSY_EXE` / `MLXIDE_EXE`，不再静默回落到开发机的 `C:\Program Files\MATLAB\R2018b`。
+- **修复 `_env.bat` 工具路径导出**：原 `for /f` 解析 `tool_paths.json` 时引号与 `%` 被 cmd 二次处理，`SIP_TOOL_*` / `POLYSPACE_EXE` / `TESSY_EXE` / `MLXIDE_EXE` 实际从未导出。
+
+### 验证
+
+- MLX81113：45/45 编译，0 error；`Application.hex` MD5 `7b9a62a4a54a8f0f75714cc9e780355b` 与厂商一致。
+- 自动发现 / 确认 / 同机不重复提示 / 异机再确认 / 非交互不阻塞 / `SipPathConfig` 路径优先级均有单元测试覆盖。
+
+### 分发
+
+- `SIP.exe` 112,012,592 B（约 106.8 MB），SHA-256 `decb3f2d6753b75bcad851e1558093055ae860e372c89f9d19a59f6e5ed85a84`。
+
 ## 1.6 — 2026-12-03
 
 ### 新增
